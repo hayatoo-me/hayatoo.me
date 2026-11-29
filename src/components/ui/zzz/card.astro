@@ -1,4 +1,9 @@
 ---
+import { buildInfo } from '@/utils/build-info';
+
+import SignalSwitcher from '../SignalSwitcher.astro';
+import SignalText from '../SignalText.astro';
+
 type StatusCode = 'default' | 'error' | 'warning' | 'idle' | 'offline';
 
 const statusMap = {
@@ -48,9 +53,14 @@ const {
   class="zzz-card relative isolate container max-w-xl flex flex-col items-center justify-center p-5"
 >
   <div class="w-full flex justify-between items-center p-3">
-    <span class="font-en-title italic font-black text-4xl uppercase">
+    <a
+      href="https://github.com/hayatoo-me/hayatoo.me"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-en-title italic font-black text-4xl uppercase hover:underline"
+    >
       Hayatoo.me
-    </span>
+    </a>
     <span class="status-badge">
       <span class="ball" />
       <span class="text">{statusMap[status].badge}</span>
@@ -71,13 +81,36 @@ const {
     </div>
   </div>
   <div class="w-full mt-6">
-    <div class="w-full py-1 bg-zzz-primary">
-      <p class="font-en-title font-medium text-2xl text-center text-zzz-bg italic tracking-widest uppercase">
-        Personal presence system
-      </p>
+    <div class="w-full py-2 bg-zzz-primary">
+      <div class="font-en-title font-medium text-2xl text-center text-zzz-bg italic tracking-widest uppercase">
+        <!-- Personal presence system -->
+        <a
+          href="https://zenless.hoyoverse.com/ja-jp/main"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Inspired by ZZZ
+        </a>
+        {' // '}
+        <a
+          href="https://github.com/toakiryu"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Built by Hayato
+        </a>
+      </div>
     </div>
     <div class="w-full mt-4 flex justify-between items-center font-info text-zzz-muted tracking-tight uppercase">
-      <span>hayatoo.me // system v1.0</span>
+      <SignalText
+        texts={[
+          'DESIGN DNA // ZZZ',
+          `SYSTEM // ${buildInfo.commit ?? 'LOCAL'}`,
+        ]}
+        interval={5000}
+        duration={400}
+        class="zzz-signal-text font-info text-zzz-muted tracking-tight uppercase"
+      />
       <span>end of signal</span>
     </div>
   </div>
