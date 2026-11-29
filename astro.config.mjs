@@ -19,7 +19,7 @@ export default defineConfig({
     inlineStylesheets: 'auto', // 'always' または 'never'
   },
   srcDir: './src',
-  site: 'https://ktoa.me',
+  site: 'https://hayatoo.me',
   integrations: [
     sitemap(),
     partytown(),
@@ -37,6 +37,21 @@ export default defineConfig({
             {
               name: 'Barlow Condensed',
               weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
+              styles: ['normal', 'italic'],
+            },
+            {
+              name: 'Noto Sans JP Variable',
+              weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
+              styles: ['normal'],
+            },
+            {
+              name: 'Rajdhani',
+              weights: [300, 400, 500, 600, 700],
+              styles: ['normal'],
+            },
+            {
+              name: 'Space Mono',
+              weights: [400, 700],
               styles: ['normal', 'italic'],
             },
           ],

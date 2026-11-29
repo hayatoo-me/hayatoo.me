@@ -7,22 +7,23 @@ workers_dev = false
 
 [assets]
 directory = "./dist"
-binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
 
 [route]
-pattern = "ktoa.me"
+pattern = "hayatoo.me"
 custom_domain = true
 
 [env.staging]
 name = "hayatoo-me-website-staging"
 
 [env.staging.route]
-pattern = "staging.ktoa.me"
+pattern = "staging.hayatoo.me"
 custom_domain = true
 
 [env.production]
 name = "hayatoo-me-website-production"
 
 [env.production.route]
-pattern = "ktoa.me"
+pattern = "hayatoo.me"
 custom_domain = true

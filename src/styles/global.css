@@ -7,7 +7,6 @@
 @import 'zzz.css';
 @import 'fonts.css';
 @import 'text.css';
-@import 'animations.css';
 
 :root {
   --background: oklch(1 0 0);
