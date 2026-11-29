@@ -1,13 +1,13 @@
 import type { SiteConfigs } from '@/types/site.config.d.ts';
 
 const siteConfigs: SiteConfigs = {
-  url: 'https://ktoa.me',
+  url: 'https://hayatoo.me',
   title: {
-    default: 'Toakiryu',
-    template: '%s | Toakiryu',
+    default: 'H.Y.',
+    template: '%s | H.Y.',
   },
   description:
-    'A personal website of Toa Kiryu, a software engineer and open-source enthusiast.',
+    'はやとのサイトです。今何をしているのかなど、ステータスを確認できるよ',
 };
 
 export default siteConfigs;

@@ -8,7 +8,7 @@ const tag =
     ? release
     : undefined;
 const builtAt = new Date();
-const repository = 'https://github.com/toakiryu/toakiryu';
+const repository = 'https://github.com/hayatoo-me/hayatoo.me';
 
 export const buildInfo = {
   datetime: builtAt.toISOString(),

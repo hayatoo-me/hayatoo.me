@@ -3,7 +3,7 @@
   "pull-request-header": "リリースの準備ができました。\n\n### 本番デプロイ\n\n- [ ] Cloudflareへの本番デプロイをスキップする\n\nチェックすると、リリースは作成しますが、本番にはデプロイしません。Lint・ビルド・デプロイ検証は実行します。PRの自動更新でチェックが戻る場合があるため、マージ直前に確認してください。今回デプロイしない変更も、次回の本番デプロイに含まれます。",
   "pull-request-footer": "このPRはrelease-pleaseが自動作成しました。",
   "packages": {
-    "website": {
+    ".": {
       "release-type": "node",
       "include-component-in-tag": false,
       "include-v-in-tag": true,
