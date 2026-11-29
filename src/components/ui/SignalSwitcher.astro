@@ -1,0 +1,114 @@
+---
+interface Props {
+  interval?: number;
+  duration?: number;
+  class?: string;
+}
+
+const { interval = 5000, duration = 250, class: className } = Astro.props;
+---
+
+<signal-switcher
+  class:list={['inline-grid overflow-hidden', className]}
+  data-interval={interval}
+  data-duration={duration}
+>
+  <slot />
+</signal-switcher>
+
+<style>
+  signal-switcher > :global(*) {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+
+  signal-switcher > :global(:not(:first-child)) {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  class SignalSwitcher extends HTMLElement {
+    private timer?: number;
+    private index = 0;
+    private animations: Animation[] = [];
+
+    connectedCallback() {
+      this.disconnectedCallback();
+
+      const items = Array.from(this.children) as HTMLElement[];
+      const interval = Number(this.dataset.interval);
+      const duration = Number(this.dataset.duration);
+
+      if (items.length < 2) return;
+
+      this.index = 0;
+
+      items.forEach((item, i) => {
+        item.style.visibility = i === 0 ? 'visible' : 'hidden';
+        item.inert = i !== 0;
+      });
+
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
+      this.timer = window.setInterval(
+        () => {
+          if (this.matches(':hover, :focus-within')) return;
+
+          const current = items[this.index];
+
+          this.index = (this.index + 1) % items.length;
+
+          const next = items[this.index];
+
+          this.animations.forEach((animation) => animation.cancel());
+
+          current.inert = true;
+          next.inert = false;
+          next.style.visibility = 'visible';
+
+          const outgoing = current.animate(
+            [
+              { transform: 'translateY(0)', opacity: 1 },
+              { transform: 'translateY(-100%)', opacity: 0 },
+            ],
+            {
+              duration,
+              easing: 'ease-in',
+            },
+          );
+
+          const incoming = next.animate(
+            [
+              { transform: 'translateY(100%)', opacity: 0 },
+              { transform: 'translateY(0)', opacity: 1 },
+            ],
+            {
+              duration,
+              easing: 'ease-out',
+            },
+          );
+
+          outgoing.onfinish = () => {
+            current.style.visibility = 'hidden';
+          };
+
+          this.animations = [outgoing, incoming];
+        },
+        Math.max(interval, duration + 100),
+      );
+    }
+
+    disconnectedCallback() {
+      window.clearInterval(this.timer);
+      this.animations.forEach((animation) => animation.cancel());
+      this.animations = [];
+    }
+  }
+
+  if (!customElements.get('signal-switcher')) {
+    customElements.define('signal-switcher', SignalSwitcher);
+  }
+</script>

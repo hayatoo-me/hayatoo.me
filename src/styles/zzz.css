@@ -18,6 +18,16 @@
   }
 }
 
+@utility zzz-signal-text {
+  color: var(--color-zzz-muted);
+
+  transition: color 200ms ease;
+
+  &[data-is-first] {
+    color: var(--color-zzz-primary);
+  }
+}
+
 @utility zzz-card {
   --status-bg: var(--color-zzz-primary);
   --status-fg: var(--color-zzz-bg);
@@ -44,7 +54,17 @@
 
     & > .ball {
       @apply w-4 h-4 rounded-full;
+      position: relative;
       background: var(--status-bg);
+
+      &::before {
+        @apply animate-ping;
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        background: var(--status-bg);
+      }
     }
 
     & > .text {

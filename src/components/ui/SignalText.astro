@@ -1,0 +1,100 @@
+---
+interface Props {
+  texts: string[];
+  interval?: number;
+  duration?: number;
+  class?: string;
+}
+
+const {
+  texts,
+  interval = 5000,
+  duration = 400,
+  class: className,
+} = Astro.props;
+---
+
+<signal-text
+  class:list={['inline-block whitespace-nowrap', className]}
+  data-texts={JSON.stringify(texts)}
+  data-interval={interval}
+  data-duration={duration}
+  data-is-first
+>
+  <span aria-hidden="true" data-display>
+    {texts[0]}
+  </span>
+
+  <span class="sr-only">{texts.join(' / ')}</span>
+</signal-text>
+
+<script>
+  class SignalText extends HTMLElement {
+    private timer?: number;
+    private frame?: number;
+    private index = 0;
+
+    private readonly chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%_';
+
+    connectedCallback() {
+      this.disconnectedCallback();
+
+      const texts: string[] = JSON.parse(this.dataset.texts ?? '[]');
+
+      const interval = Number(this.dataset.interval);
+      const duration = Number(this.dataset.duration);
+
+      const display = this.querySelector<HTMLElement>('[data-display]');
+
+      if (!display || texts.length < 2) return;
+
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      this.timer = window.setInterval(
+        () => {
+          this.index = (this.index + 1) % texts.length;
+
+          this.toggleAttribute('data-is-first', this.index === 0);
+
+          const target = texts[this.index];
+          const start = performance.now();
+
+          const animate = (now: number) => {
+            const progress = Math.min((now - start) / duration, 1);
+
+            const resolved = Math.floor(target.length * progress);
+
+            display.textContent = [...target]
+              .map((char, i) => {
+                if (i < resolved || char === ' ' || char === '/') return char;
+
+                return this.chars[
+                  Math.floor(Math.random() * this.chars.length)
+                ];
+              })
+              .join('');
+
+            if (progress < 1) {
+              this.frame = requestAnimationFrame(animate);
+            }
+          };
+
+          this.frame = requestAnimationFrame(animate);
+        },
+        Math.max(interval, duration + 100),
+      );
+    }
+
+    disconnectedCallback() {
+      clearInterval(this.timer);
+
+      if (this.frame !== undefined) {
+        cancelAnimationFrame(this.frame);
+      }
+    }
+  }
+
+  if (!customElements.get('signal-text')) {
+    customElements.define('signal-text', SignalText);
+  }
+</script>
