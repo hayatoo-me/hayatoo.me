@@ -1,0 +1,206 @@
+@utility zzz-dot-window {
+  position: relative;
+  background-color: var(--color-zzz-bg);
+  color: var(--color-zzz-foreground);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        var(--color-zzz-surface-elevated) 10%,
+        transparent 10%
+      )
+      0 0 / 20px 20px transparent;
+  }
+}
+
+@utility zzz-card {
+  --status-bg: var(--color-zzz-primary);
+  --status-fg: var(--color-zzz-bg);
+
+  &[data-status='error'] {
+    --status-bg: var(--color-zzz-danger);
+  }
+
+  &[data-status='warning'] {
+    --status-bg: var(--color-zzz-secondary);
+  }
+
+  &[data-status='idle'] {
+    --status-bg: var(--color-zzz-muted);
+  }
+
+  &[data-status='offline'] {
+    --status-bg: var(--color-zzz-surface);
+    --status-fg: var(--color-zzz-muted);
+  }
+
+  & .status-badge {
+    @apply flex items-center gap-2;
+
+    & > .ball {
+      @apply w-4 h-4 rounded-full;
+      background: var(--status-bg);
+    }
+
+    & > .text {
+      @apply uppercase;
+      color: var(--status-bg);
+    }
+  }
+
+  & > .wrapper {
+    --depth-x: 8px;
+    --depth-y: 12px;
+    --cut: var(--cut-xl);
+    --border-width: 2px;
+    --border-color: var(--color-zzz-muted);
+    --banner-height: 7%;
+    --surface: var(--color-zzz-surface);
+
+    position: relative;
+    isolation: isolate;
+    margin-bottom: var(--depth-y);
+
+    & > .polygon {
+      isolation: isolate;
+
+      background: var(--border-color);
+
+      clip-path: polygon(
+        0 0,
+        calc(100% - var(--cut)) 0,
+        100% var(--cut),
+        100% 100%,
+        0 100%
+      );
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: var(--border-width);
+        z-index: -1;
+
+        background: var(--surface);
+
+        --inner-cut: max(
+          0px,
+          calc(var(--cut) - var(--border-width) * 0.585786)
+        );
+
+        clip-path: polygon(
+          0 0,
+          calc(100% - var(--inner-cut)) 0,
+          100% var(--inner-cut),
+          100% 100%,
+          0 100%
+        );
+      }
+    }
+
+    & > .back {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+
+      transform: translate(var(--depth-x), var(--depth-y));
+      pointer-events: none;
+    }
+
+    & > .front {
+      @apply flex flex-col gap-3;
+      color: var(--color-zzz-muted);
+      padding: calc(var(--banner-height) * 1.2) calc(var(--banner-height) * 0.8);
+      padding-bottom: calc(var(--banner-height) * 0.4);
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: var(--border-width);
+        height: var(--banner-height);
+        z-index: -1;
+        background: repeating-linear-gradient(
+          -45deg,
+          var(--color-zzz-primary) 0,
+          var(--color-zzz-primary) 15px,
+          var(--color-zzz-bg) 0,
+          var(--color-zzz-bg) 30px
+        );
+
+        --inner-cut: calc(var(--cut) - var(--border-width) * 0.585786);
+
+        clip-path: polygon(
+          0 0,
+          calc(100% - var(--inner-cut)) 0,
+          100% var(--inner-cut),
+          100% 100%,
+          0 100%
+        );
+      }
+
+      & > .id {
+        @apply font-info;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      & > .status-text {
+        @apply font-semibold;
+
+        width: fit-content;
+        padding: 0.2rem 1.7rem;
+
+        transform: skewX(var(--skew-lg));
+        text-transform: uppercase;
+
+        background: var(--status-bg);
+        color: var(--status-fg);
+      }
+
+      & > .title {
+        @apply font-en-title text-5xl;
+        font-weight: 900;
+        font-style: italic;
+        text-transform: uppercase;
+
+        color: var(--color-zzz-foreground);
+      }
+
+      & > .subtitle {
+        @apply font-heading text-lg font-normal;
+        color: color-mix(
+          in srgb,
+          var(--color-zzz-foreground) 80%,
+          var(--color-zzz-muted) 20%
+        );
+      }
+
+      & > .separator {
+        @apply flex items-center justify-between;
+        border: 0;
+        margin-top: auto;
+        background-size: 13px 2px;
+        background-image: linear-gradient(
+          to right,
+          var(--color-zzz-muted) 6px,
+          transparent 6px
+        );
+        background-repeat: repeat-x;
+        background-position: left bottom;
+        padding-bottom: 5px;
+      }
+
+      & > .footer {
+        @apply flex items-center justify-between;
+
+        & > .ttl {
+          @apply font-info tracking-tight text-zzz-primary;
+        }
+      }
+    }
+  }
+}

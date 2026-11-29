@@ -1,0 +1,84 @@
+---
+type StatusCode = 'default' | 'error' | 'warning' | 'idle' | 'offline';
+
+const statusMap = {
+  default: {
+    text: 'Available',
+    badge: 'Live',
+  },
+  error: {
+    text: 'Access Failed',
+    badge: 'Error',
+  },
+  warning: {
+    text: 'Caution',
+    badge: 'Warning',
+  },
+  idle: {
+    text: 'Standby',
+    badge: 'Idle',
+  },
+  offline: {
+    text: 'No Signal',
+    badge: 'Offline',
+  },
+} as const satisfies Record<StatusCode, { text: string; badge: string }>;
+
+interface Props {
+  status?: StatusCode;
+  code?: string;
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  ttl?: string;
+}
+
+const {
+  status = 'default',
+  code = '200',
+  id = '001',
+  title = 'Developing',
+  subtitle = '現在開発中。',
+  ttl = '00:00:00',
+} = Astro.props as Props;
+---
+
+<div
+  data-status={status}
+  class="zzz-card relative isolate container max-w-xl flex flex-col items-center justify-center p-5"
+>
+  <div class="w-full flex justify-between items-center p-3">
+    <span class="font-en-title italic font-black text-4xl uppercase">
+      Hayatoo.me
+    </span>
+    <span class="status-badge">
+      <span class="ball" />
+      <span class="text">{statusMap[status].badge}</span>
+    </span>
+  </div>
+  <div class="wrapper w-full">
+    <div class="polygon back" aria-hidden="true" />
+    <div class="polygon front">
+      <p class="id">Personal signal / {id}</p>
+      <span class="status-text">{statusMap[status].text}</span>
+      <h1 class="title">{title}</h1>
+      <h2 class="subtitle">{subtitle}</h2>
+      <hr class="separator" />
+      <div class="footer">
+        <span class="font-info tracking-tight">STATUS_CODE: {code}</span>
+        <span class="ttl">TTL: {ttl}</span>
+      </div>
+    </div>
+  </div>
+  <div class="w-full mt-6">
+    <div class="w-full py-1 bg-zzz-primary">
+      <p class="font-en-title font-medium text-2xl text-center text-zzz-bg italic tracking-widest uppercase">
+        Personal presence system
+      </p>
+    </div>
+    <div class="w-full mt-4 flex justify-between items-center font-info text-zzz-muted tracking-tight uppercase">
+      <span>hayatoo.me // system v1.0</span>
+      <span>end of signal</span>
+    </div>
+  </div>
+</div>

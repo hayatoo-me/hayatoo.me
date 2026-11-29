@@ -1,0 +1,25 @@
+---
+import '@/styles/global.css';
+import 'unfonts.css';
+import Footer from '@/components/footer.astro';
+import SEO from '@/components/seo.astro';
+import type { SeoProps } from '@/seo/type';
+
+type Props = {
+  seo?: SeoProps;
+};
+
+const { seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <SEO {...seo} />
+  </head>
+  <body class="">
+    <slot />
+  </body>
+</html>

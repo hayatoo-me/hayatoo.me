@@ -1,0 +1,28 @@
+"$schema" = "./node_modules/wrangler/config-schema.json"
+name = "hayatoo-me-website"
+upload_source_maps = true
+# Set this to today's date
+compatibility_date = "2026-10-19"
+workers_dev = false
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[route]
+pattern = "ktoa.me"
+custom_domain = true
+
+[env.staging]
+name = "hayatoo-me-website-staging"
+
+[env.staging.route]
+pattern = "staging.ktoa.me"
+custom_domain = true
+
+[env.production]
+name = "hayatoo-me-website-production"
+
+[env.production.route]
+pattern = "ktoa.me"
+custom_domain = true

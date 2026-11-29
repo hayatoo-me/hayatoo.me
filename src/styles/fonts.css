@@ -1,0 +1,28 @@
+@import '@fontsource/anton';
+@import '@fontsource/barlow-condensed';
+@import '@fontsource-variable/noto-sans-jp';
+@import '@fontsource/rajdhani';
+@import '@fontsource/space-mono';
+
+@theme inline {
+  --font-bg-title: 'Anton', sans-serif;
+  --font-en-title: 'Barlow Condensed', sans-serif;
+  --font-jp-title: 'Noto Sans JP', Black, sans-serif;
+  --font-heading: 'Noto Sans JP', sans-serif;
+  --font-numeric: 'Rajdhani', sans-serif;
+  --font-info: 'Space Mono', monospace;
+}
+
+@font-face {
+  font-family: 'Furifont Sans';
+  src: url('/static/fonts/FurifontSansVF.woff2') format('woff2');
+  font-weight: 250 900;
+  ascent-override: 88%;
+  descent-override: 12%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
+
+ruby {
+  font-feature-settings: 'ss01';
+}

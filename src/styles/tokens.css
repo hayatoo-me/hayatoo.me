@@ -1,0 +1,53 @@
+:root {
+  --zzz-bg: #101010;
+  --zzz-surface: #202020;
+  --zzz-surface-elevated: #303030;
+  --zzz-primary: #e8ff36;
+  --zzz-secondary: #ffc531;
+  --zzz-foreground: #f5f5f5;
+  --zzz-muted: #969696;
+  --zzz-danger: #ff4040;
+}
+
+@theme inline {
+  /* Shape */
+  --cut-xs: 4px;
+  --cut-sm: 8px;
+  --cut-md: 16px;
+  --cut-lg: 24px;
+  --cut-xl: 32px;
+  --cut-2xl: 48px;
+  --cut-3xl: 58px;
+  --cut-4xl: 64px;
+  --cut-5xl: 72px;
+  --cut-6xl: 80px;
+  --cut-7xl: 88px;
+  --cut-8xl: 96px;
+
+  /* Angle */
+  --skew-sm: -4deg;
+  --skew-md: -8deg;
+  --skew-lg: -12deg;
+  --skew-xl: -16deg;
+  --skew-2xl: -20deg;
+  --skew-3xl: -24deg;
+  --skew-4xl: -28deg;
+
+  /* Border */
+  --stroke-sm: 1px;
+  --stroke-md: 2px;
+  --stroke-lg: 3px;
+  --stroke-xl: 4px;
+  --stroke-2xl: 5px;
+  --stroke-3xl: 6px;
+
+  /* Color */
+  --color-zzz-bg: var(--zzz-bg);
+  --color-zzz-surface: var(--zzz-surface);
+  --color-zzz-surface-elevated: var(--zzz-surface-elevated);
+  --color-zzz-primary: var(--zzz-primary);
+  --color-zzz-secondary: var(--zzz-secondary);
+  --color-zzz-foreground: var(--zzz-foreground);
+  --color-zzz-muted: var(--zzz-muted);
+  --color-zzz-danger: var(--zzz-danger);
+}

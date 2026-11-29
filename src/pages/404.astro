@@ -1,0 +1,17 @@
+---
+import ZzzCard from '@/components/ui/zzz/card.astro';
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout seo={{ title: '404 - Page Not Found', noindex: true }}>
+  <main class="flex items-center justify-center w-full min-h-dvh zzz-dot-window p-5">
+    <ZzzCard
+      status="error"
+      code="404"
+      id="000"
+      title="Signal lost"
+      subtitle="指定されたシグナルは存在しません。"
+      ttl="00:00:00"
+    />
+  </main>
+</Layout>
