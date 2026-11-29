@@ -25,5 +25,4 @@ pnpm-debug.log*
 
 .wrangler/
 
-#Ignore vscode AI rules
-.github\instructions\codacy.instructions.md
+.pnpm-store/
