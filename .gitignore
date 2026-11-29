@@ -26,3 +26,5 @@ pnpm-debug.log*
 .wrangler/
 
 .pnpm-store/
+
+.turbo/

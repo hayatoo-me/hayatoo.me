@@ -40,7 +40,7 @@ export default defineConfig({
               styles: ['normal', 'italic'],
             },
             {
-              name: 'Noto Sans JP',
+              name: 'Noto Sans JP Variable',
               weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
               styles: ['normal'],
             },
